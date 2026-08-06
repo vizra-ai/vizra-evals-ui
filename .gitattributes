@@ -1,0 +1,14 @@
+# Kept out of the dist tarball composer downloads.
+#
+# `resources/dist` is deliberately NOT here: the compiled stylesheet is what
+# EvalsUi::cssUrl() serves and what `vendor:publish --tag=evals-ui-assets`
+# copies, so a package without it renders an unstyled dashboard.
+/.github            export-ignore
+/.gitattributes     export-ignore
+/.gitignore         export-ignore
+/package.json       export-ignore
+/package-lock.json  export-ignore
+/phpunit.xml        export-ignore
+/tests              export-ignore
+
+* text=auto eol=lf

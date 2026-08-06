@@ -1,0 +1,184 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────
+ * VIZRA DESIGN TOKENS — the single source of truth for the brand.
+ * ─────────────────────────────────────────────────────────────────────────
+ *
+ * Deliberately plain CSS custom properties, with no Tailwind syntax of any
+ * kind. The marketing site is on Tailwind v3 (JS config) and vizra/evals-ui
+ * is on v4 (CSS-first `@theme`); a file written for either one cannot be
+ * consumed by the other. Values live here once, and each consumer keeps a
+ * thin adapter that maps them into its own build:
+ *
+ *   vizra-app        tailwind.config.js  →  theme.extend.colors
+ *   vizra/evals-ui   evals-ui.css        →  @theme inline
+ *
+ * SYNCED COPY — do not edit here. The canonical file is
+ * vizra-app/resources/css/vizra-tokens.css; copy it across and rebuild.
+ *
+ * The @font-face block is stripped on the way in: this package embeds its
+ * faces as data URIs in fonts.css, because it cannot assume anything about
+ * the web root of the app that installs it.
+ *
+ *
+ * TWO GROUNDS, ONE BRAND
+ *
+ * The brand hue and the ink ramp are identical everywhere. The *ground* is
+ * not, and that is on purpose:
+ *
+ *   deep    #08080A   marketing. Near-black, hue-neutral. A landing page has
+ *                     four or five UI states, so it can carry a very dark
+ *                     ground and a single violet accent, and it looks better
+ *                     for it — the code windows and the hero canvas glow.
+ *
+ *   lifted  #111319   apps and dashboards. Raised, slightly blue. A dense
+ *                     eval table needs pass / warn / fail / baseline /
+ *                     running to stay distinguishable, plus a three-step ink
+ *                     hierarchy that survives at 11px. Near-black flattens
+ *                     all of that and reads as a void behind a data grid.
+ *
+ * Do not "unify" these by pushing the app down to #08080A. The lift is what
+ * keeps a table legible.
+ */
+
+:root {
+    /* ── Brand ─────────────────────────────────────────────────────────
+       One violet. It is the interactive colour and the brand colour, and
+       it is not used to mean anything else.                            */
+    --vz-violet: #8b5cf6;
+    --vz-violet-deep: #7c3aed; /* hover / pressed                       */
+    --vz-violet-lit: #c4b5fd; /* links and accents on a dark ground     */
+    --vz-violet-pale: #ddd6fe; /* link hover                            */
+    --vz-violet-glow: rgba(139, 92, 246, 0.14);
+    --vz-violet-edge: rgba(139, 92, 246, 0.32);
+
+    /* Reserved for DATA only — chart origins, baseline rules. Never a
+       button, never a link. Pairing it with the violet is what gives the
+       trend charts their sweep, and it echoes the logo's own linework.  */
+    --vz-cyan: #3ecbff;
+
+    /* ── Ink ramp ──────────────────────────────────────────────────────
+       Four steps, and they must stay visibly distinct from each other.
+       The previous system collapsed muted and faint into the same value
+       in one theme, which quietly cost a whole level of hierarchy.      */
+    --vz-ink: #f5f5f8;
+    --vz-ink-soft: #e8e8ee;
+    --vz-muted: #9c9caa;
+    --vz-faint: #6e6e7c;
+    --vz-dim: #5c5c68;
+
+    /* ── Ground: deep — marketing ─────────────────────────────────────── */
+    --vz-deep-page: #08080a;
+    --vz-deep-surface: #0b0b0e;
+    --vz-deep-raised: #0d0d11;
+    --vz-deep-line: rgba(255, 255, 255, 0.07);
+    --vz-deep-line-lit: rgba(255, 255, 255, 0.14);
+
+    /* ── Ground: lifted — apps and dashboards ──────────────────────────── */
+    --vz-lift-page: #111319;
+    --vz-lift-surface: #191d25;
+    --vz-lift-inset: #212630;
+    --vz-lift-line: #262b36;
+
+    /* ── Semantic ──────────────────────────────────────────────────────
+       Apps only; a landing page has no use for these. Each means exactly
+       one thing: warn is degraded-but-running, fail is finished-and-
+       broken, baseline is the reference run and owns the cyan.         */
+    --vz-pass: #4fcb92;
+    --vz-warn: #e9b45c;
+    --vz-fail: #ff7c8a;
+    --vz-baseline: var(--vz-cyan);
+
+    /* Channel triplets — see vizra-tokens.css in vizra-app for why. */
+    --vz-violet-rgb: 139 92 246;
+    --vz-violet-deep-rgb: 124 58 237;
+    --vz-violet-lit-rgb: 196 181 253;
+    --vz-violet-pale-rgb: 221 214 254;
+    --vz-cyan-rgb: 62 203 255;
+    --vz-pass-rgb: 79 203 146;
+    --vz-warn-rgb: 233 180 92;
+    --vz-fail-rgb: 255 124 138;
+
+    /* ── Light surfaces ────────────────────────────────────────────────
+       App light mode only; the marketing site commits to dark.
+
+       These are not the dark values inverted. The violet has to darken to
+       #6a55f0 to hold contrast against white, and every semantic colour
+       needs its own light-ground value for the same reason — a hue tuned to
+       glow on #111319 turns washed-out and illegible on #ffffff.
+
+       The muted/faint gap is deliberately as wide here as it is on dark. A
+       previous palette let them collapse to the same value in light mode,
+       which quietly cost a whole step of hierarchy in one theme only, so the
+       UI read differently depending on the time of day.                    */
+    --vz-light-page: #f2f2f6;
+    --vz-light-surface: #ffffff;
+    --vz-light-inset: #edeef3;
+    --vz-light-line: #e2e4eb;
+    --vz-light-ink: #1b1e28;
+    --vz-light-muted: #5c6376;
+    --vz-light-faint: #949bab;
+
+    --vz-light-violet: #6a55f0;
+    --vz-light-violet-soft: #eae7fd;
+    --vz-light-cyan: #0a8fbf;
+    --vz-light-cyan-soft: #ddf1f8;
+
+    --vz-light-pass: #1d9b6c;
+    --vz-light-pass-soft: #e0f2ea;
+    --vz-light-warn: #b0801f;
+    --vz-light-warn-soft: #f8efd9;
+    --vz-light-fail: #d9536a;
+    --vz-light-fail-soft: #fbe6ea;
+
+    /* Soft fills for the dark surfaces, used the same way. */
+    --vz-violet-soft: #232043;
+    --vz-cyan-soft: #102c39;
+    --vz-pass-soft: #16302a;
+    --vz-warn-soft: #322a19;
+    --vz-fail-soft: #33202a;
+
+    /* ── Floating surfaces: dialogs and menus ───────────────────────────
+       A drop shadow alone does nothing on these grounds: dark on dark is
+       invisible and a panel reads flat however large the blur. What lifts a
+       surface is the light inset highlight along its top edge — where light
+       would catch a raised edge — with the shadow softening underneath rather
+       than doing the whole job.
+
+       Kept here rather than in either consumer's theme block so Cloud and the
+       package cannot drift into two different ideas of "raised". */
+    --vz-lift-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.055);
+    --vz-lift-edge-soft: inset 0 1px 0 0 rgba(255, 255, 255, 0.045);
+    --vz-shadow-dialog: 0 24px 48px -16px rgba(0, 0, 0, 0.75), 0 48px 96px -24px rgba(0, 0, 0, 0.9);
+    --vz-shadow-menu: 0 16px 32px -12px rgba(0, 0, 0, 0.7), 0 28px 60px -20px rgba(0, 0, 0, 0.85);
+
+    --vz-pass-edge: rgba(79, 203, 146, 0.3);
+    --vz-warn-edge: rgba(233, 180, 92, 0.3);
+    --vz-fail-edge: rgba(255, 124, 138, 0.3);
+
+    /* ── Type ──────────────────────────────────────────────────────────
+       Display tracking is a token because it is genuinely face-dependent —
+       hard-coding one value makes the other face look wrong. Instrument
+       Sans is narrow and tightens up; Chillax is round and wide and needs
+       air. Swap the two lines together, never one alone.
+
+       Instrument Sans won on the headline: "Your AI agent passed yesterday.
+       Prove it didn't get worse today." is a sentence, not a slogan, and
+       Chillax needed four lines to say it where this needs three. The
+       softness the brand wants is carried by the rounded cards, generous
+       spacing and desaturated semantics instead — cheaper places to do it
+       than the letterforms.
+
+       Chillax remains bundled as the alternative:
+       --vz-font-sans: 'Chillax', ui-sans-serif, system-ui, sans-serif;
+       --vz-display-tracking: -0.03em;                                     */
+    --vz-font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --vz-display-tracking: -0.042em;
+    --vz-font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+    /* ── Radii ─────────────────────────────────────────────────────────── */
+    --vz-radius-tag: 5px;
+    --vz-radius-ctl: 9px;
+    --vz-radius-row: 10px;
+    --vz-radius-card: 14px;
+    --vz-radius-panel: 18px;
+}

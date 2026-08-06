@@ -1,0 +1,391 @@
+/*
+ * `source(none)` turns off automatic content detection. Without it Tailwind
+ * walks the whole package tree including vendor/, and generates utilities for
+ * Laravel's own starter-kit views — the compiled sheet was shipping
+ * `text-[#F53003]` and friends from vendor/laravel/framework's welcome page.
+ * The two @source lines below are the only things that should be scanned.
+ */
+@import 'tailwindcss' source(none);
+@import './tokens.css';
+@import './fonts.css';
+
+@source '../views';
+@source '../../src/Livewire';
+
+/*
+ * Vizra Evals dashboard tokens — "Dusk".
+ *
+ * Soft in the dark-mode way: nothing is pure black or pure white, page and
+ * card sit only a few steps apart so nothing shouts, and cards are *lit* by a
+ * one-pixel highlight along their top edge rather than outlined. The
+ * cyan→violet of the Vizra mark appears exactly twice on a screen — the trend
+ * stroke and the primary button — echoing the fine gradient linework the logo
+ * is actually drawn in.
+ *
+ * Dark is the design's primary mode; light is a full counterpart, not an
+ * inversion. Every page style routes through these variables, so a future
+ * design pass only ever needs to touch this block.
+ *
+ * Three rules this palette exists to keep:
+ *   1. `accent` means interactive. Nothing else. Running state and baseline
+ *      each own their own hue, so one colour never carries three meanings.
+ *   2. `muted` and `faint` stay visibly distinct in BOTH themes — the ink
+ *      hierarchy must not collapse to two steps in one of them.
+ *   3. `warn` is for degraded-but-running; `fail` is for finished-and-broken.
+ *      Stale and error are different conditions and must not look identical.
+ */
+
+/*
+ * The --eui-* layer maps the shared Vizra tokens onto the names this
+ * package's components use. Values are never written here — change them in
+ * tokens.css (synced from vizra-app) so the dashboard and the marketing site
+ * cannot drift apart.
+ *
+ * The indirection earns its keep: `baseline` and `stale` are concepts the
+ * marketing site has no use for, and they live on top of the shared brand
+ * rather than inside it.
+ */
+
+/*
+ * Dark, and only dark, on the same ground as Vizra Cloud.
+ *
+ * This used to sit on the LIFTED ground (#111319 and up) on the theory that a
+ * dense eval table needs the lift to stay legible. Vizra Cloud renders the
+ * same tables on the deep ground and they read fine, so the lift was buying
+ * nothing and costing the thing that matters more: moving between your local
+ * dashboard and the hosted one should not feel like moving between two
+ * products, and a page that is visibly lighter and cooler breaks that on
+ * sight, before a single word is read.
+ *
+ * There used to be a full light counterpart here and a toggle in the top bar.
+ * Cloud is dark-only, so that was a second palette to keep in sync against
+ * nothing.
+ *
+ * `raised` is the sticky header and `inset` is chips, tracks and hover fills —
+ * the two roles cloud fills with bg-deep-page and bg-deep-raised.
+ */
+:root {
+    --eui-page: var(--vz-deep-page);
+    --eui-raised: var(--vz-deep-page);
+    --eui-surface: var(--vz-deep-surface);
+    --eui-inset: var(--vz-deep-raised);
+    --eui-ink: var(--vz-ink);
+    --eui-muted: var(--vz-muted);
+    --eui-faint: var(--vz-faint);
+    --eui-hairline: var(--vz-deep-line);
+
+    --eui-accent: var(--vz-violet);
+    --eui-accent-soft: var(--vz-violet-soft);
+
+    --eui-pass: var(--vz-pass);
+    --eui-pass-soft: var(--vz-pass-soft);
+    --eui-warn: var(--vz-warn);
+    --eui-warn-soft: var(--vz-warn-soft);
+    --eui-warn-edge: var(--vz-warn-edge);
+    --eui-fail: var(--vz-fail);
+    --eui-fail-soft: var(--vz-fail-soft);
+    --eui-fail-edge: var(--vz-fail-edge);
+
+    --eui-baseline: var(--vz-cyan);
+    --eui-baseline-soft: var(--vz-cyan-soft);
+
+    --eui-c1: var(--vz-cyan);
+    --eui-c2: var(--vz-violet);
+    --eui-on-brand: #0d0f14;
+
+    /*
+     * Cards are outlined, not lit. The one-pixel top highlight was a nice
+     * touch on the lifted ground and is simply not what cloud does — its cards
+     * are a hairline border on bg-deep-surface and nothing else. Kept as a
+     * token rather than ripped out of every .card rule, so restoring it is a
+     * one-line change.
+     */
+    --eui-lift: none;
+}
+
+@theme inline {
+    --color-page: var(--eui-page);
+    --color-raised: var(--eui-raised);
+    --color-surface: var(--eui-surface);
+    --color-inset: var(--eui-inset);
+    --color-ink: var(--eui-ink);
+    --color-muted: var(--eui-muted);
+    --color-faint: var(--eui-faint);
+    --color-hairline: var(--eui-hairline);
+    --color-accent: var(--eui-accent);
+    --color-accent-soft: var(--eui-accent-soft);
+    --color-pass: var(--eui-pass);
+    --color-pass-soft: var(--eui-pass-soft);
+    --color-warn: var(--eui-warn);
+    --color-warn-soft: var(--eui-warn-soft);
+    /* Border counterparts. An opacity modifier is silently dropped on these
+       in v4 — border-fail/40 compiled to a full-strength border — so the
+       translucency is a token, not a utility suffix. */
+    --color-warn-edge: var(--eui-warn-edge);
+    --color-fail: var(--eui-fail);
+    --color-fail-soft: var(--eui-fail-soft);
+    --color-fail-edge: var(--eui-fail-edge);
+    /* Named `baseline`, not `base` — `text-base` is already a Tailwind size. */
+    --color-baseline: var(--eui-baseline);
+    --color-baseline-soft: var(--eui-baseline-soft);
+
+    --font-sans: var(--vz-font-sans);
+    --font-mono: var(--vz-font-mono);
+
+    /*
+     * Nine steps, and every size in the UI is one of them. The previous design
+     * carried fourteen ad-hoc pixel values (10, 10.5, 11, 11.5, 12, 12.5, 13,
+     * 13.5, 14.5, 15, 16.5, 21, 22, 46) with no rule about which to reach for,
+     * which meant no two screens agreed on what "small" meant.
+     *
+     * Each step has a job. If a new size is wanted, the question to ask first
+     * is which existing role it belongs to.
+     */
+    --text-micro: 0.594rem;   /*  9.5px — eyebrows, table headers  */
+    --text-tiny: 0.719rem;    /* 11.5px — meta, tags               */
+    --text-small: 0.781rem;   /* 12.5px — secondary controls       */
+    --text-ui: 0.813rem;      /*   13px — table body, default      */
+    --text-body: 0.875rem;    /*   14px — prose, section headings  */
+    --text-lead: 1.063rem;    /*   17px — supporting stat values   */
+    --text-stat: 1.313rem;    /*   21px — a row's primary figure   */
+    --text-title: 1.25rem;    /*   20px — page titles              */
+    --text-hero: 3.625rem;    /*   58px — the score                */
+
+    /*
+     * Page titles came down from 28px semibold to 20px medium.
+     *
+     * The reason is not fashion. A display-sized heading is the loudest signal
+     * a screen can send that it is a designed page rather than an instrument,
+     * and this is a dashboard someone opens many times a day to answer one
+     * question: did anything get worse. The title is orientation, not content —
+     * the scores are the content — so it should be legible and then get out of
+     * the way.
+     *
+     * `--text-hero` deliberately does not move. The score on a run page is the
+     * one number the whole product exists to show, and it has earned 58px.
+     */
+
+    /*
+     * Four radii, likewise — each a step tighter than before.
+     *
+     * A large radius reads as a card, something presented to you; a small one
+     * reads as a pane, something you work in. Nothing else about the surfaces
+     * changed.
+     */
+    --radius-tag: 4px;
+    --radius-ctl: 7px;
+    --radius-row: 8px;
+    --radius-card: 12px;
+
+    --shadow-card: var(--eui-lift);
+
+    /*
+     * Floating surfaces, shared verbatim with Vizra Cloud through the --vz-*
+     * layer so the two cannot drift into different ideas of "raised".
+     *
+     * The highlight has to sit in the inset-shadow namespace: Tailwind v4 keeps
+     * the two apart, and an `inset` keyword inside a --shadow-* value makes the
+     * token invalid — the utility then matches nothing and the element renders
+     * with no shadow whatsoever, silently.
+     */
+    --inset-shadow-lift: var(--vz-lift-edge);
+    --shadow-dialog: var(--vz-shadow-dialog);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+    html {
+        @apply bg-page text-ink font-sans antialiased;
+    }
+
+    ::selection {
+        background: color-mix(in srgb, var(--eui-accent) 28%, transparent);
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    /* One focus treatment for every interactive element. */
+    :focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--eui-accent) 65%, transparent);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    /* Mono, uppercase micro-labels. */
+    .eyebrow {
+        @apply font-mono text-micro font-medium uppercase tracking-[0.14em] text-faint;
+    }
+
+    /*
+     * Data tables. The header row carries no fill — the previous design gave
+     * it `bg-page` on a `bg-surface` card, three units apart, which was
+     * invisible in light mode and left the border doing all the work.
+     */
+    .data-table {
+        @apply w-full text-ui;
+    }
+
+    .data-table thead th {
+        @apply border-b border-hairline px-3 pb-2.5 pt-0 text-left font-mono text-micro font-medium uppercase tracking-[0.12em] text-faint;
+    }
+
+    /*
+     * Row rhythm, matched to the list rows elsewhere so a table and a list read
+     * as the same density rather than two opinions about it.
+     */
+    .data-table tbody td {
+        @apply px-3 py-3 align-middle;
+    }
+
+    .data-table tbody tr {
+        @apply transition-colors;
+    }
+
+    .data-table tbody tr:hover > td {
+        @apply bg-inset;
+    }
+
+    .data-table tbody tr > td:first-child {
+        @apply rounded-l-row;
+    }
+
+    .data-table tbody tr > td:last-child {
+        @apply rounded-r-row;
+    }
+
+    /*
+     * A card that holds a data table.
+     *
+     * The inset lives here rather than on each view. The table's own cells
+     * carry the internal rhythm, but with no padding on the card the header
+     * row and the first column sit flush against the border — which reads as
+     * a rendering fault rather than a design choice. Four of the five table
+     * cards had drifted into exactly that state.
+     *
+     * Bottom padding is small because the last row's own cell padding and the
+     * pagination bar already provide it.
+     */
+    .table-card {
+        /* Not `@apply card` — Tailwind v4 will not apply a component class
+           from inside the same layer, so the card's utilities are repeated. */
+        @apply overflow-x-auto rounded-card border border-hairline bg-surface px-2 pb-1 pt-3 shadow-card;
+    }
+
+    .num {
+        @apply font-mono tabular-nums;
+    }
+
+    /* Secondary info: dates, ids, cost fragments — one style everywhere. */
+    .meta {
+        @apply font-mono text-tiny tabular-nums text-faint;
+    }
+
+    /* Text/number/select inputs. */
+    .control {
+        @apply rounded-ctl border border-hairline bg-surface px-3 py-1.5 text-small text-ink transition-colors placeholder:text-faint focus:outline-none;
+    }
+
+    /* Custom checkbox: fills with the accent when checked. */
+    .checkbox {
+        @apply h-4 w-4 shrink-0 cursor-pointer appearance-none rounded-tag border border-hairline bg-surface transition-colors;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 11px;
+    }
+
+    .checkbox:checked {
+        background-color: var(--eui-accent);
+        border-color: var(--eui-accent);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 6.5L5 9l4.5-5.5' stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    /* Cards: lit along the top edge in dark, a whisper of shadow in light. */
+    .card {
+        @apply rounded-card border border-hairline bg-surface shadow-card;
+    }
+
+    /* Pills: the rounded controls used for actions and filters. */
+    .pill {
+        @apply inline-flex items-center gap-1.5 rounded-ctl px-3.5 py-2 text-ui transition-opacity;
+    }
+
+    /*
+     * Solid violet, matching the primary button in Vizra Cloud.
+     *
+     * This used to carry the cyan→violet sweep. The sweep now appears only on
+     * the logo and the trend stroke — as a button treatment it was the single
+     * loudest signal that the local dashboard and the hosted one were
+     * different products.
+     */
+    .pill-primary {
+        @apply bg-accent font-semibold text-white hover:opacity-90;
+    }
+
+    .pill-soft {
+        @apply border border-hairline bg-surface text-muted transition-colors hover:bg-inset hover:text-ink;
+    }
+
+    /*
+     * Row actions. Always visible — the previous design left `compare` and
+     * `set baseline` as bare muted text that only gained a background on
+     * hover, which made them undiscoverable.
+     */
+    .row-action {
+        @apply inline-flex items-center rounded-ctl border border-hairline px-2.5 py-1 text-small text-muted transition-colors hover:bg-inset hover:text-ink;
+    }
+
+    /* Status pills. */
+    .chip {
+        @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-tiny;
+    }
+
+    /* Small inline tags: dry-run markers, baseline stars. */
+    .tag {
+        @apply inline-block rounded-tag bg-inset px-1.5 py-px font-mono text-micro text-faint;
+    }
+
+    .tag-base {
+        @apply bg-baseline-soft text-baseline;
+    }
+
+    /*
+     * Progress. Keeps the brand sweep because on a running run this bar is the
+     * page's primary object, the same role the trend chart plays once the run
+     * finishes — and the two never appear together. Cloud has no equivalent:
+     * runs arrive there already finished.
+     */
+    .progress {
+        @apply h-1.5 w-full overflow-hidden rounded-full bg-inset;
+    }
+
+    .progress > span {
+        background: linear-gradient(100deg, var(--eui-c1), var(--eui-c2));
+        @apply block h-full rounded-full transition-all duration-500;
+    }
+
+    /* Segmented control: a pill group on an inset track. */
+    .seg {
+        @apply flex gap-0.5 rounded-ctl bg-inset p-[3px];
+    }
+
+    .seg-item {
+        @apply rounded-[7px] px-3 py-1 text-small text-muted transition-colors hover:text-ink;
+    }
+
+    .seg-item-active {
+        @apply bg-surface font-medium text-ink shadow-card;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,83 @@
+{
+    "name": "vizra/evals-ui",
+    "description": "Livewire dashboard for the Vizra Evals agent-evaluation framework.",
+    "keywords": ["laravel", "livewire", "ai", "evals", "dashboard"],
+    "license": "MIT",
+    "homepage": "https://vizra.ai",
+    "authors": [
+        {
+            "name": "Aaron Lumsden",
+            "email": "aaron@vizra.ai",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/vizra-ai/vizra-evals-ui/issues",
+        "source": "https://github.com/vizra-ai/vizra-evals-ui",
+        "docs": "https://docs.vizra.ai/evals/dashboard"
+    },
+    "require": {
+        "php": "^8.4",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0",
+        "livewire/livewire": "^3.7|^4.0",
+        "vizra/evals": "^0.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.6|^11.0",
+        "pestphp/pest": "^3.0|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0",
+        "laravel/pint": "^1.26"
+    },
+    "_comment": [
+        "The path repository below is for developing this package side by side",
+        "with vizra/evals. Composer only honours `repositories` in the ROOT",
+        "package, so it is ignored entirely when this package is installed as",
+        "a dependency — a consumer resolves vizra/evals from Packagist against",
+        "the ^0.1 constraint above.",
+        "`versions` is needed because a path repository reports dev-<branch>",
+        "unless told what it is; the alternative is a hardcoded `version` field",
+        "in vizra/evals itself, which would then have to be kept in step with",
+        "its tags forever."
+    ],
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../vizra-evals",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "vizra/evals": "0.1.0"
+                }
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Vizra\\EvalsUi\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Vizra\\EvalsUi\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Vizra\\EvalsUi\\EvalsUiServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/pest",
+        "lint": "vendor/bin/pint"
+    },
+    "prefer-stable": true
+}

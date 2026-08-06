@@ -1,0 +1,11 @@
+{
+    "private": true,
+    "devDependencies": {
+        "@tailwindcss/cli": "^4.0",
+        "tailwindcss": "^4.0"
+    },
+    "scripts": {
+        "build": "tailwindcss -i resources/css/evals-ui.css -o resources/dist/evals-ui.css --minify",
+        "watch": "tailwindcss -i resources/css/evals-ui.css -o resources/dist/evals-ui.css --watch"
+    }
+}
