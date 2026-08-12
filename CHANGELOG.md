@@ -6,6 +6,37 @@ This project follows [semantic versioning](https://semver.org). While on 0.x,
 breaking changes may land in a minor release — they will always be called out
 here.
 
+## 0.1.1 — 2026-08-12
+
+Packaging and CI fixes. The dashboard itself is unchanged.
+
+### Added
+
+- `CONTRIBUTING.md` and `SECURITY.md`.
+
+### Changed
+
+- `vizra/evals` may now be `^0.1|^0.2`, so the dashboard installs alongside
+  vizra/evals 0.2.0.
+- The Tailwind sources under `resources/css` are kept out of the release
+  tarball. `package.json` was already excluded, so a consumer could not rebuild
+  from them anyway, and `fonts.css` alone was roughly a third of the download.
+  The built `resources/dist` still ships.
+- CI varies Livewire 3.7 and 4.x as well as Laravel 12 and 13. `composer.json`
+  advertises both Livewire majors and only one had ever been built against.
+- README states PHP 8.4+, which is what `composer.json` has always required,
+  and links to the `vizra/evals` repository rather than a relative path that
+  only resolved in a side-by-side checkout.
+
+### Fixed
+
+- Removed the `repositories` path block pointing at `../vizra-evals`. Composer
+  ignores `repositories` in a non-root package, so an installed consumer was
+  never affected — but a missing path URL is fatal rather than a warning, so
+  every CI job and every standalone clone died at `composer update` before
+  installing anything. `CONTRIBUTING.md` documents the global path repository
+  that replaces it.
+
 ## 0.1.0 — 2026-08-06
 
 First public release.
