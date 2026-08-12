@@ -15,11 +15,6 @@
   <a href="https://vizra.ai?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=vizra-evals-ui">vizra.ai</a>
 </p>
 
-<!--
-  Badges go live once vizra/evals-ui is published to Packagist. Until then the
-  version and downloads shields render as a grey "not found", which reads worse
-  than no badge at all. Uncomment this block after the first tag is pushed.
-
 <p align="center">
   <a href="https://packagist.org/packages/vizra/evals-ui"><img src="https://img.shields.io/packagist/v/vizra/evals-ui" alt="Latest Version"></a>
   <a href="https://packagist.org/packages/vizra/evals-ui"><img src="https://img.shields.io/packagist/dt/vizra/evals-ui" alt="Total Downloads"></a>
@@ -28,7 +23,6 @@
   <a href="https://laravel.com"><img src="https://img.shields.io/badge/Laravel-12.0%2B-FF2D20.svg" alt="Laravel"></a>
   <a href="https://livewire.laravel.com"><img src="https://img.shields.io/badge/Livewire-3.7%2B-4E56A6.svg" alt="Livewire"></a>
 </p>
--->
 
 A Livewire dashboard for [vizra/evals](https://github.com/vizra-ai/vizra-evals): score trends per suite, run history, drill-down into every sample's assertions and judge reasoning, baseline comparison, and browser-triggered runs.
 
