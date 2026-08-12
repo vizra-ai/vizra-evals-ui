@@ -6,6 +6,18 @@ This project follows [semantic versioning](https://semver.org). While on 0.x,
 breaking changes may land in a minor release — they will always be called out
 here.
 
+## 0.2.0 — 2026-08-12
+
+### Changed
+
+- **Breaking:** `vizra/evals` must now be `^0.2`. 0.1.1 allowed `^0.1|^0.2`,
+  which advertised a combination CI never installed — the matrix always
+  resolved the highest version, so the dashboard was never once built against
+  0.1.x. It also let a dashboard read runs priced by 0.1.0, where
+  `claude-sonnet-5` was 50% high, and show those figures as fact. Nothing here
+  needs an API that 0.2 added; this narrows what is claimed to what is tested.
+  Upgrade `vizra/evals` first and run `php artisan migrate`.
+
 ## 0.1.1 — 2026-08-12
 
 Packaging and CI fixes. The dashboard itself is unchanged.
