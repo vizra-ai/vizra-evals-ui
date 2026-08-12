@@ -21,7 +21,7 @@
         "illuminate/contracts": "^12.0|^13.0",
         "illuminate/support": "^12.0|^13.0",
         "livewire/livewire": "^3.7|^4.0",
-        "vizra/evals": "^0.1"
+        "vizra/evals": "^0.1|^0.2"
     },
     "require-dev": {
         "orchestra/testbench": "^10.6|^11.0",
@@ -30,27 +30,18 @@
         "laravel/pint": "^1.26"
     },
     "_comment": [
-        "The path repository below is for developing this package side by side",
-        "with vizra/evals. Composer only honours `repositories` in the ROOT",
-        "package, so it is ignored entirely when this package is installed as",
-        "a dependency — a consumer resolves vizra/evals from Packagist against",
-        "the ^0.1 constraint above.",
-        "`versions` is needed because a path repository reports dev-<branch>",
-        "unless told what it is; the alternative is a hardcoded `version` field",
-        "in vizra/evals itself, which would then have to be kept in step with",
-        "its tags forever."
-    ],
-    "repositories": [
-        {
-            "type": "path",
-            "url": "../vizra-evals",
-            "options": {
-                "symlink": true,
-                "versions": {
-                    "vizra/evals": "0.1.0"
-                }
-            }
-        }
+        "There is deliberately no `repositories` block here.",
+        "A path repository pointing at ../vizra-evals used to live in this file",
+        "for side-by-side development. It was correct about consumers — Composer",
+        "ignores `repositories` in a non-root package, so an installed consumer",
+        "always resolved vizra/evals from Packagist — but a missing path URL is a",
+        "FATAL error in Composer, not a warning. A CI checkout has no sibling",
+        "directory, so every job died at `composer update` before installing",
+        "anything, and so did any contributor who cloned this repo on its own.",
+        "For local side-by-side work, register the path repository globally",
+        "instead, where it affects only your machine:",
+        "composer config --global repositories.vizra-evals path /path/to/vizra-evals",
+        "See CONTRIBUTING.md."
     ],
     "autoload": {
         "psr-4": {

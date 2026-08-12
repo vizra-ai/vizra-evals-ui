@@ -10,5 +10,12 @@
 /package-lock.json  export-ignore
 /phpunit.xml        export-ignore
 /tests              export-ignore
+/CONTRIBUTING.md    export-ignore
+
+# The Tailwind sources. `package.json` is already export-ignored, so a consumer
+# could not rebuild from these even if they wanted to — and `fonts.css` alone
+# is 204KB, roughly a third of the tarball, downloaded by everyone and read by
+# nobody. `resources/dist` stays, per the note above.
+/resources/css      export-ignore
 
 * text=auto eol=lf
