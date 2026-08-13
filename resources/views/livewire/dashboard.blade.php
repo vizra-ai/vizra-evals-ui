@@ -17,6 +17,14 @@
                 Write your first evaluation to start recording runs.
             @elseif ($recent->isEmpty())
                 Waiting on your first run.
+            @elseif ($attention->isEmpty() && $suites->every(fn ($s) => $s['baseline_id'] === null))
+                {{-- "At or above baseline" is vacuously true when there is no
+                     baseline, and it read as a pass — a first run scoring 37%
+                     with a 12.5% pass rate was greeted with "Nothing needs
+                     you", while the suite page one click away correctly said
+                     "No baseline set". Nothing is being compared yet, and this
+                     is the screen that should say so. --}}
+                Nothing is being compared yet &mdash; promote a run to a baseline to start catching regressions.
             @elseif ($attention->isEmpty())
                 {{ $suites->count() }} {{ \Illuminate\Support\Str::plural('suite', $suites->count()) }}
                 {{ $suites->count() === 1 ? 'is' : 'are' }} at or above baseline. Nothing needs you.
@@ -68,6 +76,11 @@
                         <span class="font-mono text-tiny text-faint">{{ $run->created_at->diffForHumans() }}</span>
                     </a>
                 @endforeach
+            </div>
+        @elseif ($recent->isNotEmpty() && $suites->every(fn ($s) => $s['baseline_id'] === null))
+            <div class="mb-9 rounded-card border border-hairline bg-surface px-5 py-4 text-ui text-muted">
+                No baselines set yet. Open a run you are happy with and set it as the baseline &mdash;
+                every run after it gets compared against it.
             </div>
         @elseif ($recent->isNotEmpty())
             <div class="mb-9 rounded-card border border-hairline bg-surface px-5 py-4 text-ui text-muted">

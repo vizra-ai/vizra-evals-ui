@@ -6,6 +6,25 @@ This project follows [semantic versioning](https://semver.org). While on 0.x,
 breaking changes may land in a minor release — they will always be called out
 here.
 
+## 0.3.0 — 2026-08-13
+
+### Changed
+
+- **Breaking:** `vizra/evals` must now be `^0.3`. As in 0.2.0, the constraint
+  is narrowed to what CI actually installs: the matrix runs `composer update`
+  and always resolves the highest allowed version, so `^0.2|^0.3` would
+  advertise a combination that is never built. Upgrade `vizra/evals` first and
+  run `php artisan migrate`.
+- The dashboard no longer reports a first run as fine. "At or above baseline"
+  is vacuously true when there is no baseline, so a suite scoring 37% with a
+  12.5% pass rate was greeted with "Nothing needs you" — while the suite page
+  one click away correctly said "No baseline set". With runs recorded and no
+  baseline anywhere, the screen now says nothing is being compared yet and
+  points at promoting a run.
+- `.claude` is kept out of the release tarball. It holds this package's own
+  maintainer skills; shipped, a consumer's coding agent loaded them on startup
+  and offered to cut *our* releases.
+
 ## 0.2.0 — 2026-08-12
 
 ### Changed
