@@ -1,7 +1,19 @@
 {
     "name": "vizra/evals-ui",
     "description": "Livewire dashboard for the Vizra Evals agent-evaluation framework.",
-    "keywords": ["laravel", "livewire", "ai", "evals", "dashboard"],
+    "keywords": [
+        "laravel",
+        "livewire",
+        "ai",
+        "evals",
+        "dashboard",
+        "evaluation",
+        "llm",
+        "llm-evaluation",
+        "ai-agents",
+        "pest",
+        "laravel-ai-sdk"
+    ],
     "license": "MIT",
     "homepage": "https://vizra.ai",
     "authors": [
