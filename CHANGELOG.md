@@ -6,6 +6,18 @@ This project follows [semantic versioning](https://semver.org). While on 0.x,
 breaking changes may land in a minor release — they will always be called out
 here.
 
+## 0.3.1 — 2026-08-25
+
+Packaging only. No code changed, and nothing needs updating for it.
+
+### Changed
+
+- Widened the Packagist keywords, adding `evaluation`, `llm`,
+  `llm-evaluation`, `ai-agents`, `pest` and `laravel-ai-sdk`. Packagist
+  search matches on name, description and keywords only — never the README —
+  and keywords come from the tagged release rather than the default branch,
+  which is the only reason this is a release at all.
+
 ## 0.3.0 — 2026-08-13
 
 ### Changed
