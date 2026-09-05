@@ -6,6 +6,16 @@ This project follows [semantic versioning](https://semver.org). While on 0.x,
 breaking changes may land in a minor release — they will always be called out
 here.
 
+## 0.3.2 — 2026-09-05
+
+### Added
+
+- The "No evaluations yet" empty state on the dashboard now carries one
+  quiet line pointing at vizra.ai/services, for the developer who has the
+  package installed and no time to write the first suite. Same tone as the
+  rest of the chrome, nothing solid violet.
+- The README footer links to the same page.
+
 ## 0.3.1 — 2026-08-25
 
 Packaging only. No code changed, and nothing needs updating for it.
