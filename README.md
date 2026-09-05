@@ -96,5 +96,6 @@ MIT. See [LICENSE.md](LICENSE.md).
   <strong>Watch agent quality trend instead of guessing.</strong><br>
   <a href="https://docs.vizra.ai/evals/dashboard">Dashboard docs →</a> &middot;
   <a href="https://docs.vizra.ai/evals/quickstart">Start with vizra/evals →</a> &middot;
-  <a href="https://vizra.ai/cloud?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=vizra-evals-ui">Try Vizra Cloud →</a>
+  <a href="https://vizra.ai/cloud?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=vizra-evals-ui">Try Vizra Cloud →</a> &middot;
+  <a href="https://vizra.ai/services?utm_source=github&amp;utm_medium=readme&amp;utm_campaign=vizra-evals-ui">Have the evals written for you →</a>
 </p>

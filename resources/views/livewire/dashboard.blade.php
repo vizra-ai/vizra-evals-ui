@@ -39,6 +39,13 @@
         <x-evals-ui::empty-state title="No evaluations yet">
             Create your first one with <code class="rounded bg-inset px-1.5 py-0.5 font-mono text-tiny">php artisan make:eval MyEvaluation</code>,
             then run it with <code class="rounded bg-inset px-1.5 py-0.5 font-mono text-tiny">php artisan evals:run</code>.
+            {{-- The one moment a developer has the package installed and no
+                 evals. Quiet, one line, same tone as the rest of the chrome. --}}
+            <span class="mt-3 block text-muted">
+                Or have the first one written for you by the person who wrote the package:
+                <a href="https://vizra.ai/services?utm_source=evals-ui&amp;utm_medium=dashboard" target="_blank" rel="noopener"
+                   class="text-accent transition-colors hover:text-ink">vizra.ai/services</a>.
+            </span>
         </x-evals-ui::empty-state>
     @else
         {{--
